@@ -2,7 +2,8 @@
 #
 # obsidian-daily-recap.sh
 # Generates an Obsidian "what I did yesterday" note from GitHub activity,
-# Outlook calendar events, and email — via a headless `claude -p` run.
+# Outlook calendar events, email, and Teams messages — via a headless
+# `claude -p` run.
 #
 # Scheduled by the systemd user timer `obsidian-daily-recap.timer` (08:00 daily).
 # Logs to $STATE_LOG (default ~/.local/state/obsidian-daily-recap.log).
@@ -93,6 +94,16 @@ abort the whole run.
    every message or newsletters/automated noise. Use read_resource on a message
    URI only if you need its content to summarize a notable thread.
 
+4. TEAMS (Microsoft Teams messages)
+   Use the Microsoft 365 Teams chat message search tool (chat_message_search)
+   with afterDateTime and beforeDateTime bracketing ${DAY} to find Teams
+   activity on that day across 1:1, group, and meeting chats. Note: this covers
+   chat MESSAGES, not phone/call-record logs (Teams call history is not exposed
+   by this connector). Call get_me if you need to distinguish your own messages
+   from others'. Summarize the substantive conversations in a few bullets —
+   which people/topics, and any decisions or action items. Skip trivial
+   pleasantries and automated notifications. If nothing substantive, say so.
+
 OUTPUT
 Write a single Obsidian note to EXACTLY this path (use the Write tool):
   ${FILE}
@@ -116,6 +127,9 @@ tags: [daily, recap, auto]
 ## Email
 <bullets of notable correspondence; or "Nothing notable.">
 
+## Teams
+<bullets of notable Teams conversations; or "Nothing notable.">
+
 Keep it concise and scannable. Write the file and then stop. Your final message
 should just confirm the file was written.
 EOF
@@ -133,6 +147,7 @@ EOF
       "Bash(gh:*)" "Read" "Write"
       "mcp__claude_ai_Microsoft_365__outlook_calendar_search"
       "mcp__claude_ai_Microsoft_365__outlook_email_search"
+      "mcp__claude_ai_Microsoft_365__chat_message_search"
       "mcp__claude_ai_Microsoft_365__read_resource"
       "mcp__claude_ai_Microsoft_365__get_me" )
   if [ "${RECAP_JSON_OUT:-}" != "" ]; then

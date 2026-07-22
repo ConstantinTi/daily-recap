@@ -1,9 +1,9 @@
 # daily-recap
 
 Automatically generate an Obsidian "what I did yesterday" note every morning,
-synthesized from your **GitHub activity**, **Outlook calendar**, and **email** —
-via a headless [Claude Code](https://claude.com/claude-code) run scheduled by a
-systemd user timer.
+synthesized from your **GitHub activity**, **Outlook calendar**, **email**, and
+**Teams messages** — via a headless [Claude Code](https://claude.com/claude-code)
+run scheduled by a systemd user timer.
 
 Each morning at 08:00 the timer runs `claude -p` with a tightly scoped prompt and
 tool allowlist. Claude gathers yesterday's activity from three sources and writes
@@ -49,10 +49,15 @@ tags: [daily, recap, auto]
 
 **Data sources**
 - **GitHub** — `gh search prs/issues/commits` scoped to the target day (works for any date, unlike the 2-week events feed), optionally enriched with the events API for recent days.
-- **Calendar & email** — the Microsoft 365 MCP tools (`outlook_calendar_search`, `outlook_email_search`, `read_resource`).
+- **Calendar, email & Teams** — the Microsoft 365 MCP tools (`outlook_calendar_search`, `outlook_email_search`, `chat_message_search`, `read_resource`).
+
+> **Teams note:** this covers Teams chat **messages** (`chat_message_search`), not
+> phone/call-record logs — Teams call history (`/communications/callRecords`) is not
+> exposed by the Microsoft 365 connector. Teams *meetings* generally appear in your
+> calendar section already.
 
 The tool allowlist is deliberately narrow — `Bash(gh:*)`, `Read`, `Write`, and the
-four read-only M365 tools — so an unattended run can't do anything beyond reading
+read-only M365 tools — so an unattended run can't do anything beyond reading
 your activity and writing the one note.
 
 ## Requirements
