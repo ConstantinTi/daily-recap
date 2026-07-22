@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Obsidian daily recap every morning at 08:00 (local time)
+
+[Timer]
+OnCalendar=*-*-* 08:00:00
+Persistent=true
+# Small random delay so it doesn't fire at the exact same second every day.
+RandomizedDelaySec=120
+
+[Install]
+WantedBy=timers.target

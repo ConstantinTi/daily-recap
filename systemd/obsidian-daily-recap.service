@@ -1,0 +1,10 @@
+[Unit]
+Description=Obsidian daily activity recap (GitHub + Outlook + email)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/obsidian-daily-recap.sh
+# Give a slow claude run room; abort if it hangs badly.
+TimeoutStartSec=900

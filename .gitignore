@@ -1,0 +1,7 @@
+# Personal, machine-local config — never commit real values.
+daily-recap.conf
+*.conf
+!daily-recap.conf.example
+
+# Logs / runtime state
+*.log

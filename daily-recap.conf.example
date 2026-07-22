@@ -1,0 +1,27 @@
+# daily-recap configuration
+#
+# Copy this to:  ~/.config/daily-recap/daily-recap.conf
+# and fill in your own values. This file is sourced by the recap script as
+# plain bash, so use  KEY="value"  syntax.
+
+# Absolute path to your Obsidian vault (no trailing slash).
+VAULT="$HOME/Dokumente/Obsidian Vault"
+
+# Your GitHub login (used for the gh search queries).
+GH_USER="your-github-login"
+
+# Your work email (used for the Outlook/M365 lookups).
+EMAIL="you@example.com"
+
+# Your display name as it should appear in the note prompt.
+FULL_NAME="Your Name"
+
+# Sub-folder inside the vault where daily notes live. Notes are written to
+#   $VAULT/$DAILY_NOTES_SUBDIR/YYYY/YYYY-MM/YYYY-MM-DD.md
+DAILY_NOTES_SUBDIR="Daily Notes"
+
+# Where the run log is appended.
+STATE_LOG="$HOME/.local/state/obsidian-daily-recap.log"
+
+# Claude model used for the headless run.
+RECAP_MODEL="sonnet"
