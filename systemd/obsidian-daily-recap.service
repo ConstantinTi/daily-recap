@@ -6,5 +6,6 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 ExecStart=%h/.local/bin/obsidian-daily-recap.sh
-# Give a slow claude run room; abort if it hangs badly.
-TimeoutStartSec=900
+# Give a slow claude run room; abort if it hangs badly. Meeting days do a second,
+# shorter run for the team meeting prep, so the budget covers both.
+TimeoutStartSec=1500

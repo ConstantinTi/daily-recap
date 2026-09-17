@@ -25,3 +25,31 @@ STATE_LOG="$HOME/.local/state/obsidian-daily-recap.log"
 
 # Claude model used for the headless run.
 RECAP_MODEL="sonnet"
+
+# --- Weekly team meeting prep -------------------------------------------------
+# Once a week the script writes an extra note that condenses the week's daily
+# notes into talking points for a team meeting. It reads only the daily notes
+# already in the vault, so it costs one short extra claude run.
+
+# Set to anything other than "true" to skip the weekly prep note entirely.
+WEEKLY_PREP_ENABLED="true"
+
+# ISO weekday of the team meeting (1=Mon ... 7=Sun). The prep note is written on
+# the morning of that day. Default 5 = Friday.
+WEEKLY_PREP_WEEKDAY="5"
+
+# Sub-folder inside the vault for the prep notes. Written to
+#   $VAULT/$WEEKLY_PREP_SUBDIR/YYYY/YYYY-MM-DD — Team Meeting Prep.md
+WEEKLY_PREP_SUBDIR="Meeting Prep"
+
+# Size of the look-back window, in days, ending on the recapped day. The default
+# 7 gives a rolling Fri-to-Thu week with no gaps between consecutive meetings.
+WEEKLY_PREP_DAYS="7"
+
+# Model for the prep run. Defaults to RECAP_MODEL.
+#WEEKLY_PREP_MODEL="sonnet"
+
+# One or two sentences about who is in the meeting. This is what lets the prep
+# note judge what is worth the team's time and what is specialist detail to
+# leave out, so be concrete about the mix of roles.
+TEAM_CONTEXT="The team is mixed: only some members work in IT-Security, the rest are in adjacent, non-technical roles."

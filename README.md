@@ -38,13 +38,62 @@ tags: [daily, recap, auto]
 - Elastic renewal thread — replied with revised seat count …
 ```
 
+## Weekly team meeting prep
+
+On the morning of your team meeting (Friday by default), the script writes one
+extra note: a condensed prep sheet for that meeting.
+
+```
+<vault>/Meeting Prep/2026/2026-07-24 — Team Meeting Prep.md
+```
+
+It does **not** re-query GitHub, Outlook or Teams. It reads the daily notes from
+the last 7 days that are already in your vault and distills them, so it is a
+short, cheap second `claude -p` run with only `Read` and `Write` allowed.
+
+The point is filtering rather than summarizing. The prompt tells it to lead with
+what affects other people — decisions taken or needed, blockers, cross-team
+dependencies, deadlines — to roll a week of small commits and config tweaks into
+a single line or drop them, and to translate specialist jargon for listeners who
+do not share your specialty. Set `TEAM_CONTEXT` in your config to describe the
+mix of roles in the room; that is what the filtering keys off.
+
+```markdown
+---
+date: 2026-07-24
+week: 2026-07-18 to 2026-07-24
+tags: [team-meeting, prep, weekly, auto]
+---
+# Team Meeting Prep — 2026-07-24
+
+## Talking points
+- Shipped the new Suricata-based detection to the SOC portal — reviewed and live.
+- Chased a client data gap (no logs since the 15th): per-host config, not our
+  pipeline — but it makes the case for ingestion-health visibility in the portal.
+
+## Decisions & input needed
+- Prioritize the ingestion-visibility feature? Needs scoping buy-in.
+
+## Heads-up for the team
+- "Impossible Travel" alerts now route to the client's security contact, not the
+  affected user — relevant if you handle these.
+
+## Also this week (low priority, mention only if asked)
+- cabin: PR #17 merged (token/codegen wave 1).
+```
+
+The window is a rolling 7 days ending on the recapped day — Friday to Thursday
+for a Friday meeting — so consecutive meetings leave no gap. Change the meeting
+day with `WEEKLY_PREP_WEEKDAY`, or turn the whole thing off with
+`WEEKLY_PREP_ENABLED="false"`.
+
 ## How it works
 
 | Piece | Role |
 |-------|------|
-| `bin/obsidian-daily-recap.sh` | Builds the prompt, runs `claude -p` with a strict `--allowed-tools` list, logs the result. Target day defaults to *yesterday*; pass `YYYY-MM-DD` to backfill. |
+| `bin/obsidian-daily-recap.sh` | Builds the prompt, runs `claude -p` with a strict `--allowed-tools` list, logs the result. Target day defaults to *yesterday*; pass `YYYY-MM-DD` to backfill. On meeting days it then runs the prep pass over the week's notes. |
 | `systemd/obsidian-daily-recap.timer` | Fires daily at 08:00 local time. `Persistent=true` catches runs missed while the machine was off. |
-| `systemd/obsidian-daily-recap.service` | `oneshot` unit that runs the script (900s timeout). |
+| `systemd/obsidian-daily-recap.service` | `oneshot` unit that runs the script (1500s timeout — a meeting day does two passes). |
 | `daily-recap.conf` | Your personal settings (vault path, GitHub login, email). Not committed. |
 
 **Data sources**
@@ -100,6 +149,12 @@ obsidian-daily-recap.sh "$(date -d yesterday +%F)"   # one-off test
 | `DAILY_NOTES_SUBDIR` | Folder inside the vault for daily notes (default `Daily Notes`) |
 | `STATE_LOG` | Log file path |
 | `RECAP_MODEL` | Claude model (default `sonnet`) |
+| `WEEKLY_PREP_ENABLED` | Write the weekly meeting prep note (default `true`) |
+| `WEEKLY_PREP_WEEKDAY` | ISO weekday of the meeting, 1=Mon … 7=Sun (default `5`, Friday) |
+| `WEEKLY_PREP_SUBDIR` | Folder inside the vault for prep notes (default `Meeting Prep`) |
+| `WEEKLY_PREP_DAYS` | Look-back window in days, ending on the recapped day (default `7`) |
+| `WEEKLY_PREP_MODEL` | Model for the prep pass (defaults to `RECAP_MODEL`) |
+| `TEAM_CONTEXT` | Who is in the meeting — drives what the prep note keeps vs. drops |
 
 ## Usage
 
@@ -109,6 +164,9 @@ obsidian-daily-recap.sh
 
 # Backfill a specific day
 obsidian-daily-recap.sh 2026-07-16
+
+# Test the weekly prep: pass the day *before* your meeting day, e.g. a Thursday
+obsidian-daily-recap.sh 2026-07-23
 
 # When does it next run?
 systemctl --user list-timers obsidian-daily-recap.timer
