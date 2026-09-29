@@ -44,7 +44,7 @@ On the morning of your team meeting (Friday by default), the script writes one
 extra note: a condensed prep sheet for that meeting.
 
 ```
-<vault>/Meeting Prep/2026/2026-07-24 — Team Meeting Prep.md
+<vault>/Meeting Prep/2026/07 - Juli/2026-07-24 - Team Meeting Prep.md
 ```
 
 It does **not** re-query GitHub, Outlook or Teams. It reads the daily notes from

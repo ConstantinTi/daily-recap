@@ -62,10 +62,17 @@ YEAR=$(date -d "$DAY" +%Y)
 MONTH=$(date -d "$DAY" +%Y-%m)
 DIR="$VAULT/$DAILY_NOTES_SUBDIR/$YEAR/$MONTH"
 FILE="$DIR/$DAY.md"
-mkdir -p "$DIR"
 
 LOG="$STATE_LOG"
 mkdir -p "$(dirname "$LOG")"
+
+# Bail out if the vault isn't there (e.g. an encrypted vault that is still
+# locked) — otherwise mkdir would write plaintext notes into the bare mountpoint.
+if [ ! -d "$VAULT/.obsidian" ]; then
+  echo "$(date -Is) ERROR: vault not available at $VAULT — skipping $DAY" | tee -a "$LOG" >&2
+  exit 1
+fi
+mkdir -p "$DIR"
 
 read -r -d '' PROMPT <<EOF
 You are generating a personal daily activity recap for ${FULL_NAME}
@@ -186,8 +193,12 @@ MEETING_DOW=$(date -d "$MEETING_DAY" +%u)
 
 if [ "$WEEKLY_PREP_ENABLED" = "true" ] && [ "$MEETING_DOW" = "$WEEKLY_PREP_WEEKDAY" ]; then
   WINDOW_START=$(date -d "$DAY -$((WEEKLY_PREP_DAYS - 1)) days" +%F)
-  PREP_DIR="$VAULT/$WEEKLY_PREP_SUBDIR/$(date -d "$MEETING_DAY" +%Y)"
-  PREP_FILE="$PREP_DIR/$MEETING_DAY — Team Meeting Prep.md"
+  # Month folders like "09 - September"; names hardcoded so the unit's locale doesn't matter.
+  MONTH_NAMES=(Januar Februar März April Mai Juni Juli August September Oktober November Dezember)
+  PREP_MONTH_NUM=$(date -d "$MEETING_DAY" +%m)
+  PREP_MONTH="$PREP_MONTH_NUM - ${MONTH_NAMES[10#$PREP_MONTH_NUM - 1]}"
+  PREP_DIR="$VAULT/$WEEKLY_PREP_SUBDIR/$(date -d "$MEETING_DAY" +%Y)/$PREP_MONTH"
+  PREP_FILE="$PREP_DIR/$MEETING_DAY - Team Meeting Prep.md"
   mkdir -p "$PREP_DIR"
 
   # Collect the daily notes covering the window; they are the source material.
