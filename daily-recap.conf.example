@@ -40,7 +40,7 @@ WEEKLY_PREP_WEEKDAY="5"
 
 # Sub-folder inside the vault for the prep notes. Written to
 #   $VAULT/$WEEKLY_PREP_SUBDIR/YYYY/MM - Monat/YYYY-MM-DD - Team Meeting Prep.md
-WEEKLY_PREP_SUBDIR="Meeting Prep"
+WEEKLY_PREP_SUBDIR="Meetings"
 
 # Size of the look-back window, in days, ending on the recapped day. The default
 # 7 gives a rolling Fri-to-Thu week with no gaps between consecutive meetings.

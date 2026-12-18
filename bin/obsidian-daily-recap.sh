@@ -46,7 +46,7 @@ RECAP_MODEL="${RECAP_MODEL:-sonnet}"
 # --- Weekly team meeting prep -------------------------------------------------
 WEEKLY_PREP_ENABLED="${WEEKLY_PREP_ENABLED:-true}"
 WEEKLY_PREP_WEEKDAY="${WEEKLY_PREP_WEEKDAY:-5}"      # ISO weekday of the meeting (1=Mon .. 7=Sun)
-WEEKLY_PREP_SUBDIR="${WEEKLY_PREP_SUBDIR:-Meeting Prep}"
+WEEKLY_PREP_SUBDIR="${WEEKLY_PREP_SUBDIR:-Meetings}"
 WEEKLY_PREP_DAYS="${WEEKLY_PREP_DAYS:-7}"            # size of the look-back window, ending on DAY
 WEEKLY_PREP_MODEL="${WEEKLY_PREP_MODEL:-$RECAP_MODEL}"
 TEAM_CONTEXT="${TEAM_CONTEXT:-The team is mixed and not all members work in the same specialty as ${FULL_NAME}.}"

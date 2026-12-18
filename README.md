@@ -44,7 +44,7 @@ On the morning of your team meeting (Friday by default), the script writes one
 extra note: a condensed prep sheet for that meeting.
 
 ```
-<vault>/Meeting Prep/2026/07 - Juli/2026-07-24 - Team Meeting Prep.md
+<vault>/Meetings/2026/07 - Juli/2026-07-24 - Team Meeting Prep.md
 ```
 
 It does **not** re-query GitHub, Outlook or Teams. It reads the daily notes from
@@ -151,7 +151,7 @@ obsidian-daily-recap.sh "$(date -d yesterday +%F)"   # one-off test
 | `RECAP_MODEL` | Claude model (default `sonnet`) |
 | `WEEKLY_PREP_ENABLED` | Write the weekly meeting prep note (default `true`) |
 | `WEEKLY_PREP_WEEKDAY` | ISO weekday of the meeting, 1=Mon … 7=Sun (default `5`, Friday) |
-| `WEEKLY_PREP_SUBDIR` | Folder inside the vault for prep notes (default `Meeting Prep`) |
+| `WEEKLY_PREP_SUBDIR` | Folder inside the vault for prep notes (default `Meetings`) |
 | `WEEKLY_PREP_DAYS` | Look-back window in days, ending on the recapped day (default `7`) |
 | `WEEKLY_PREP_MODEL` | Model for the prep pass (defaults to `RECAP_MODEL`) |
 | `TEAM_CONTEXT` | Who is in the meeting — drives what the prep note keeps vs. drops |
